@@ -1,0 +1,14 @@
+{
+  "name": "simplepowers",
+  "description": "Lightweight skills library for Claude Code: brainstorming, planning, TDD, debugging, and code review for small-to-medium projects",
+  "version": "1.0.0",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "brainstorming",
+    "planning",
+    "tdd",
+    "debugging",
+    "code-review"
+  ]
+}

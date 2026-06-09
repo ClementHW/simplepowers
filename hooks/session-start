@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# SessionStart hook for simplepowers
+# No bootstrap — user loads using-simplepowers manually when needed.
+
+set -euo pipefail
+
+if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
+  printf '{\n  "hookSpecificOutput": {\n    "hookEventName": "SessionStart",\n    "additionalContext": ""\n  }\n}\n'
+else
+  printf '{\n  "additionalContext": ""\n}\n'
+fi
+
+exit 0

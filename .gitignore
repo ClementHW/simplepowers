@@ -1,0 +1,11 @@
+.worktrees/
+.private-journal/
+.claude/
+.codex/
+.opencode/
+CLAUDE.md
+AGENTS.md
+.DS_Store
+node_modules/
+inspo
+triage/

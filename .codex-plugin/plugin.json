@@ -1,0 +1,30 @@
+{
+  "name": "simplepowers",
+  "version": "1.0.0",
+  "description": "Lightweight skills library for Claude Code and Codex: brainstorming, planning, TDD, debugging, and code review for small-to-medium projects.",
+  "license": "MIT",
+  "keywords": [
+    "brainstorming",
+    "planning",
+    "tdd",
+    "debugging",
+    "code-review",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Simplepowers",
+    "shortDescription": "Brainstorming, planning, TDD, debugging, and code review for small-to-medium projects",
+    "longDescription": "Use Simplepowers to guide agent work through brainstorming, implementation planning, test-driven development, systematic debugging, and code review — all in the current session, no worktrees or parallel agents required.",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "I've got an idea for something I'd like to build.",
+      "Let's add a feature to this project."
+    ]
+  }
+}

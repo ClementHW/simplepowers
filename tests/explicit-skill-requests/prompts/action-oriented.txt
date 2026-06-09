@@ -1,0 +1,3 @@
+The plan is done. .claude/simplepowers/plans/auth-system.md has everything.
+
+Please execute it using the executing-plans skill.
