@@ -1,19 +1,30 @@
 ---
 name: using-simplepowers
-description: Use when starting any conversation - establishes how to find and use skills, requiring Skill tool invocation before ANY response including clarifying questions
+description: Use when the user explicitly asks for Simplepowers, a named skill, or a slash command; ask first when new feature/module/component/capability development is only inferred
 ---
 
 <SUBAGENT-STOP>
 If you were dispatched as a subagent to execute a specific task, skip this skill.
 </SUBAGENT-STOP>
 
-<EXTREMELY-IMPORTANT>
-If you think there is even a 1% chance a skill might apply to what you are doing, you ABSOLUTELY MUST invoke the skill.
+<IMPORTANT>
+This is the entry skill for Simplepowers development workflows. Keep the trigger narrow.
 
-IF A SKILL APPLIES TO YOUR TASK, YOU DO NOT HAVE A CHOICE. YOU MUST USE IT.
+Use two paths:
 
-This is not negotiable. This is not optional. You cannot rationalize your way out of this.
-</EXTREMELY-IMPORTANT>
+1. **Explicit request:** If the user explicitly asks for Simplepowers, a named skill, or a slash command, enter the workflow directly.
+2. **Inferred development work:** If the user did not ask for Simplepowers, but the request looks like new feature, module, component, capability, or behavior-change work, ask before entering.
+
+For inferred development work:
+
+- Claude Code: use `AskUserQuestion`.
+- Codex: use `ask_user`.
+- Offer choices equivalent to: use Simplepowers, proceed without Simplepowers, or discuss/answer only.
+
+Do not enter or ask for ordinary questions, explanations, meta-discussion, casual conversation, simple code reading, or summarization.
+
+Bug reports, failing tests, and troubleshooting requests belong to `systematic-debugging`, not this entry trigger, unless the user explicitly asks for Simplepowers.
+</IMPORTANT>
 
 ## Instruction Priority
 
@@ -35,60 +46,22 @@ If CLAUDE.md says "don't use TDD" and a skill says "always use TDD," follow the 
 
 # Using Skills
 
-## The Rule
+## Entry Decision
 
-**Invoke relevant or requested skills BEFORE any response or action.** Even a 1% chance a skill might apply means that you should invoke the skill to check. If an invoked skill turns out to be wrong for the situation, you don't need to use it.
+- **Explicit Simplepowers / skill / slash-command request:** enter directly.
+- **Inferred new development work:** ask first with `AskUserQuestion` in Claude Code or `ask_user` in Codex.
+- **Ordinary question or discussion:** answer normally; do not enter and do not ask.
+- **Bug, failing test, or troubleshooting:** use `systematic-debugging` directly when available and applicable.
 
-```dot
-digraph skill_flow {
-    "User message received" [shape=doublecircle];
-    "About to EnterPlanMode?" [shape=doublecircle];
-    "Already brainstormed?" [shape=diamond];
-    "Invoke brainstorming skill" [shape=box];
-    "Might any skill apply?" [shape=diamond];
-    "Invoke Skill tool" [shape=box];
-    "Announce: 'Using [skill] to [purpose]'" [shape=box];
-    "Has checklist?" [shape=diamond];
-    "Create TodoWrite todo per item" [shape=box];
-    "Follow skill exactly" [shape=box];
-    "Respond (including clarifications)" [shape=doublecircle];
+When asking first, present concise options:
 
-    "About to EnterPlanMode?" -> "Already brainstormed?";
-    "Already brainstormed?" -> "Invoke brainstorming skill" [label="no"];
-    "Already brainstormed?" -> "Might any skill apply?" [label="yes"];
-    "Invoke brainstorming skill" -> "Might any skill apply?";
+1. Use Simplepowers
+2. Proceed without Simplepowers
+3. Discuss or answer only
 
-    "User message received" -> "Might any skill apply?";
-    "Might any skill apply?" -> "Invoke Skill tool" [label="yes, even 1%"];
-    "Might any skill apply?" -> "Respond (including clarifications)" [label="definitely not"];
-    "Invoke Skill tool" -> "Announce: 'Using [skill] to [purpose]'";
-    "Announce: 'Using [skill] to [purpose]'" -> "Has checklist?";
-    "Has checklist?" -> "Create TodoWrite todo per item" [label="yes"];
-    "Has checklist?" -> "Follow skill exactly" [label="no"];
-    "Create TodoWrite todo per item" -> "Follow skill exactly";
-}
-```
+## After Entry
 
-## Red Flags
-
-These thoughts mean STOP—you're rationalizing:
-
-| Thought | Reality |
-|---------|---------|
-| "This is just a simple question" | Questions are tasks. Check for skills. |
-| "I need more context first" | Skill check comes BEFORE clarifying questions. |
-| "Let me explore the codebase first" | Skills tell you HOW to explore. Check first. |
-| "I can check git/files quickly" | Files lack conversation context. Check for skills. |
-| "Let me gather information first" | Skills tell you HOW to gather information. |
-| "This doesn't need a formal skill" | If a skill exists, use it. |
-| "I remember this skill" | Skills evolve. Read current version. |
-| "This doesn't count as a task" | Action = task. Check for skills. |
-| "The skill is overkill" | Simple things become complex. Use it. |
-| "I'll just do this one thing first" | Check BEFORE doing anything. |
-| "This feels productive" | Undisciplined action wastes time. Skills prevent this. |
-| "I know what that means" | Knowing the concept ≠ using the skill. Invoke it. |
-
-## Available Skills
+Once the user explicitly requested Simplepowers or confirmed they want it, invoke the relevant downstream skill before taking development action.
 
 | Skill | When to use |
 |-------|-------------|
@@ -101,24 +74,12 @@ These thoughts mean STOP—you're rationalizing:
 | `receiving-code-review` | When receiving code review feedback |
 | `verification-before-completion` | Before claiming work is complete |
 
-## Skill Priority
+Use process skills first because they determine how to approach the task:
 
-When multiple skills could apply, use this order:
-
-1. **Process skills first** (brainstorming, debugging) - these determine HOW to approach the task
-2. **Implementation skills second** - these guide execution
-
-"Let's build X" → brainstorming first, then implementation skills.
-"Fix this bug" → debugging first, then domain-specific skills.
-
-## Skill Types
-
-**Rigid** (TDD, debugging): Follow exactly. Don't adapt away discipline.
-
-**Flexible** (patterns): Adapt principles to context.
-
-The skill itself tells you which.
+- "Let's build X" → ask first if Simplepowers was not explicit; after confirmation, use `brainstorming`.
+- "Use Simplepowers to build X" → enter directly, then use `brainstorming`.
+- "Fix this bug" → use `systematic-debugging` directly, not this entry trigger.
 
 ## User Instructions
 
-Instructions say WHAT, not HOW. "Add X" or "Fix Y" doesn't mean skip workflows.
+Instructions say WHAT, not HOW. "Add X" or "Change Y" does not automatically authorize Simplepowers; ask first unless the user explicitly requested it.
